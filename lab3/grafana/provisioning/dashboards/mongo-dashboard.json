@@ -1,0 +1,37 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "id": 1,
+      "targets": [{"expr": "mongodb_ss_opcounters{type=\"insert\"}", "legendFormat": "{{type}}", "refId": "A"}],
+      "title": "Insert Operations",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "id": 2,
+      "targets": [{"expr": "mongodb_mongod_replset_member_health", "legendFormat": "{{name}}", "refId": "A"}],
+      "title": "Replica Set Member Health",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8},
+      "id": 3,
+      "targets": [{"expr": "mongodb_mongod_replset_member_optime_date{state=\"PRIMARY\"} - on(instance) mongodb_mongod_replset_member_optime_date{state=\"SECONDARY\"}", "refId": "A"}],
+      "title": "Replication Lag (seconds)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "time": {"from": "now-15m", "to": "now"},
+  "title": "MongoDB Monitoring",
+  "uid": "mongo_dashboard",
+  "version": 1
+}

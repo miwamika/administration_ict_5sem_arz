@@ -1,0 +1,89 @@
+services:
+  mongo1:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo1_data:/data/db
+
+  mongo2:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo2_data:/data/db
+
+  mongo3:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo3_data:/data/db
+
+  mongo-init:
+    image: mongo:7
+    depends_on:
+      - mongo1
+      - mongo2
+      - mongo3
+    entrypoint: [ "bash", "-c" ]
+    command: |
+      "
+      sleep 10
+      echo 'Инициализация реплика-сета...'
+      mongosh --host mongo1:27017 --eval '
+        rs.initiate({
+          _id: "rs0",
+          members: [
+            { _id: 0, host: "mongo1:27017" },
+            { _id: 1, host: "mongo2:27017" },
+            { _id: 2, host: "mongo3:27017" }
+          ]
+        })
+      '
+      echo 'Готово!'
+      "
+
+  app:
+    build: ./app
+    ports:
+      - "8000:8000"
+    environment:
+      - PRIMARY_URI=mongodb://mongo1:27017
+      - SECONDARY_URI=mongodb://mongo2:27017
+    depends_on:
+      - mongo-init
+
+  mongo-exporter:
+    image: percona/mongodb_exporter:0.40.0
+    ports:
+      - "9216:9216"
+    command:
+      - '--mongodb.uri=mongodb://mongo1:27017'
+      - '--collect-all'
+    depends_on:
+      - mongo1
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+
+volumes:
+  mongo1_data:
+  mongo2_data:
+  mongo3_data:
