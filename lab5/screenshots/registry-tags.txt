@@ -1,0 +1,10 @@
+{
+  "registry": "demo/ict-lab5-service",
+  "tags": [
+    {
+      "name": "e22bf764",
+      "path": "demo/ict-lab5-service:e22bf764",
+      "location": "gitlab.lab.test:5050/demo/ict-lab5-service:e22bf764"
+    }
+  ]
+}

@@ -4,17 +4,30 @@ services:
     image: quay.io/keycloak/keycloak:26.3.3
     command: ["start-dev", "--import-realm"]
     environment:
-      KC_HOSTNAME: http://sso.lab.test:8080
+      KC_HOSTNAME: https://sso.lab.test:8443
+      KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/conf/sso.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/conf/sso.key
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run prepare.py}
-    ports: ["127.0.0.1:8080:8080"]
+    ports: ["127.0.0.1:8443:8443"]
     volumes:
       - ./local/realm.json:/opt/keycloak/data/import/realm.json:ro
+      - ./local/certs/sso.crt:/opt/keycloak/conf/sso.crt:ro
+      - ./local/certs/sso.key:/opt/keycloak/conf/sso.key:ro
       - keycloak-data:/opt/keycloak/data
     networks:
       platform:
         aliases: [sso.lab.test]
+  gitlab-cert-init:
+    image: nginx:1.28-alpine
+    entrypoint: ["/bin/sh", "-c", "mkdir -p /etc/gitlab/trusted-certs && cp /input/sso.crt /etc/gitlab/trusted-certs/sso.crt && chmod 644 /etc/gitlab/trusted-certs/sso.crt"]
+    volumes:
+      - ./local/certs/sso.crt:/input/sso.crt:ro
+      - gitlab-config:/etc/gitlab
   gitlab:
+    depends_on:
+      gitlab-cert-init:
+        condition: service_completed_successfully
     image: gitlab/gitlab-ce:18.5.1-ce.0
     hostname: gitlab.lab.test
     shm_size: "256m"
@@ -32,18 +45,26 @@ services:
         gitlab_rails['omniauth_providers'] = [
           { name: 'openid_connect', label: 'Keycloak',
             args: { name: 'openid_connect', scope: ['openid','profile','email'],
-              response_type: 'code', issuer: 'http://sso.lab.test:8080/realms/team',
+              response_type: 'code', issuer: 'https://sso.lab.test:8443/realms/team',
               discovery: true, client_auth_method: 'basic', uid_field: 'sub',
               send_scope_to_token_endpoint: false, pkce: true,
-              client_options: { identifier: 'gitlab', secret: ENV['LAB_GITLAB_OIDC_SECRET'],
+              client_options: { scheme: 'https', host: 'sso.lab.test', port: 8443, identifier: 'gitlab', secret: ENV['LAB_GITLAB_OIDC_SECRET'],
                 redirect_uri: 'https://gitlab.lab.test/users/auth/openid_connect/callback' } } }
         ]
         registry_external_url 'https://gitlab.lab.test:5050'
         registry_nginx['listen_port'] = 5051
         registry_nginx['listen_https'] = false
-        puma['worker_processes'] = 2
+        puma['worker_processes'] = 0
         sidekiq['concurrency'] = 10
         prometheus_monitoring['enable'] = false
+        gitlab_rails['env'] = {'MALLOC_CONF' => 'dirty_decay_ms:1000,muzzy_decay_ms:1000'}
+        gitaly['env'] = {'MALLOC_CONF' => 'dirty_decay_ms:1000,muzzy_decay_ms:1000', 'GITALY_COMMAND_SPAWN_MAX_PARALLEL' => '2'}
+        gitaly['configuration'] = {
+          concurrency: [
+            { 'rpc' => '/gitaly.SmartHTTPService/PostReceivePack', 'max_per_repo' => 3 },
+            { 'rpc' => '/gitaly.SSHService/SSHUploadPack', 'max_per_repo' => 3 }
+          ]
+        }
       LAB_GITLAB_ROOT_PASSWORD: ${GITLAB_ROOT_PASSWORD:?run prepare.py}
       LAB_GITLAB_OIDC_SECRET: ${GITLAB_OIDC_SECRET:?run prepare.py}
     volumes:
@@ -73,14 +94,16 @@ services:
       GF_AUTH_GENERIC_OAUTH_CLIENT_ID: grafana
       GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: ${GRAFANA_OIDC_SECRET:?run prepare.py}
       GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email
-      GF_AUTH_GENERIC_OAUTH_AUTH_URL: http://sso.lab.test:8080/realms/team/protocol/openid-connect/auth
-      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: http://sso.lab.test:8080/realms/team/protocol/openid-connect/token
-      GF_AUTH_GENERIC_OAUTH_API_URL: http://sso.lab.test:8080/realms/team/protocol/openid-connect/userinfo
+      GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://sso.lab.test:8443/realms/team/protocol/openid-connect/auth
+      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://sso.lab.test:8443/realms/team/protocol/openid-connect/token
+      GF_AUTH_GENERIC_OAUTH_API_URL: https://sso.lab.test:8443/realms/team/protocol/openid-connect/userinfo
       GF_AUTH_GENERIC_OAUTH_USE_PKCE: "true"
+      GF_AUTH_GENERIC_OAUTH_TLS_CLIENT_CA: /etc/grafana/sso.crt
       GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: "'Viewer'"
     ports: ["127.0.0.1:3000:3000"]
     volumes:
       - grafana-data:/var/lib/grafana
+      - ./local/certs/sso.crt:/etc/grafana/sso.crt:ro
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
     networks: [platform]
   nginx-exporter:
@@ -94,7 +117,17 @@ services:
       - prometheus-data:/prometheus
     ports: ["127.0.0.1:9090:9090"]
     networks: [platform]
+  runner-cert-init:
+    image: nginx:1.28-alpine
+    profiles: [runners]
+    entrypoint: ["/bin/sh", "-c", "mkdir -p /certs/gitlab.lab.test:5050 && cp /input/lab.crt /certs/ca.crt && cp /input/lab.crt /certs/gitlab.lab.test:5050/ca.crt && chmod 644 /certs/ca.crt /certs/gitlab.lab.test:5050/ca.crt"]
+    volumes:
+      - ./local/certs/lab.crt:/input/lab.crt:ro
+      - runner-certs:/certs
   static-runner:
+    depends_on:
+      runner-cert-init:
+        condition: service_completed_successfully
     image: gitlab/gitlab-runner:alpine-v18.5.0
     profiles: [runners]
     volumes:
@@ -112,3 +145,5 @@ volumes:
   gitlab-logs:
   grafana-data:
   prometheus-data:
+  runner-certs:
+    name: ict-lab5-runner-certs

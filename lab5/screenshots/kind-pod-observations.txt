@@ -1,0 +1,380 @@
+
+[2026-12-23 01:34:45 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS     RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running    0          14s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   0/2     Init:0/1   0          1s    <none>       ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   0/2     Init:0/1   0          0s    <none>       ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:34:50 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS     RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running    0          19s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   0/2     Init:0/1   0          6s    <none>       ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   0/2     Init:0/1   0          5s    <none>       ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:34:53 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS     RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running    0          22s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   0/2     Init:0/1   0          9s    <none>       ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   0/2     Init:0/1   0          8s    <none>       ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:34:57 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS            RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running           0          26s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   0/2     PodInitializing   0          13s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   0/2     Init:0/1          0          12s   <none>       ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:01 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS            RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running           0          30s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   0/2     PodInitializing   0          17s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   0/2     PodInitializing   0          16s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:04 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS            RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running           0          33s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   0/2     PodInitializing   0          20s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   0/2     PodInitializing   0          19s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:07 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          36s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          23s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          22s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:11 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          40s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          27s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          26s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:14 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          43s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          30s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          29s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:18 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          47s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          34s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          33s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:21 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          50s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          37s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          36s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:25 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          54s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          41s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          40s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:28 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          57s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          44s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          43s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:31 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running   0          60s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Running   0          47s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Running   0          46s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:35 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running       0          64s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          51s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          50s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:38 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running       0          67s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          54s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          53s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:41 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          0/1     Running       0          70s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          57s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          56s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:45 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          74s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          61s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          60s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:48 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          77s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          64s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          63s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:51 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          80s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          67s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          66s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:55 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          83s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          70s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          69s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:35:58 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          87s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          74s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          73s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:01 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          90s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-kigkslqz   2/2     Terminating   0          77s   10.244.0.6   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   2/2     Terminating   0          76s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:04 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          93s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-g10gqjbu   0/2     Error     0          79s   10.244.0.7   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:08 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          97s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:11 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          100s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:14 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          103s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:18 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          107s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:21 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          110s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:24 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          113s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:28 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          117s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:31 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m    10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:34 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m3s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:37 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m6s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:41 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m10s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:44 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m13s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:48 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m17s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:51 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m20s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:54 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m23s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:36:58 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m27s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:02 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m31s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:05 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m34s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:08 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m37s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:11 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m40s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:15 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          2m44s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:18 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          2m47s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   0/2     Pending   0          0s      <none>       <none>                   <none>           <none>
+
+[2026-12-23 01:37:22 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS            RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running           0          2m51s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running           0          4s      10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   0/2     PodInitializing   0          2s      10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:25 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          2m54s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          7s      10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          5s      10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:28 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          2m57s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          10s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          8s      10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:32 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          3m1s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          14s    10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          12s    10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:35 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          3m4s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          17s    10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          15s    10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:38 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          3m7s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          20s    10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          18s    10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:42 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          3m11s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          24s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          22s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:45 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          3m14s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          27s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          25s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:49 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          3m18s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          31s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          29s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:52 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m21s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          34s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          32s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:56 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m25s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          38s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          36s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:37:59 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m28s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          41s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          39s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:02 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m31s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          44s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          42s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:06 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m35s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          48s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          46s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:09 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m38s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          51s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          49s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:12 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m41s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          54s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          52s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:16 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m45s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          58s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          56s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:19 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS        RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running       0          3m48s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Terminating   0          61s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Terminating   0          59s     10.244.0.9   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:22 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          3m51s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:26 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          3m55s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:29 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          3m58s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:32 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          4m1s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:36 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          4m4s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:39 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          4m8s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:42 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          4m11s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:45 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          4m14s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:49 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          4m18s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+
+[2026-12-23 01:38:53 +03:00] kubectl -n runners get pods -o wide
+NAME                                        READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv   1/1     Running   0          4m22s   10.244.0.5   ict-lab5-control-plane   <none>           <none>

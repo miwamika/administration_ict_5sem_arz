@@ -1,0 +1,5 @@
+[2026-12-23 01:37:49 +03:00] kubectl -n runners get pods -o wide
+NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+ict-runner-gitlab-runner-7ff68bbf8b-5h6jv          1/1     Running   0          3m18s   10.244.0.5   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-0-7wts1xbp   2/2     Running   0          31s     10.244.0.8   ict-lab5-control-plane   <none>           <none>
+runner-v9pzpxmzw-project-1-concurrent-1-ac43is5z   2/2     Running   0          29s     10.244.0.9   ict-lab5-control-plane   <none>           <none>

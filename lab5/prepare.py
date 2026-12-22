@@ -47,4 +47,9 @@ if not (certs / "lab.crt").exists():
                    "-keyout",str(certs/"lab.key"),"-out",str(certs/"lab.crt"),
                    "-days","30","-subj","/CN=gitlab.lab.test",
                    "-addext","subjectAltName=DNS:gitlab.lab.test"],check=True)
+if not (certs / "sso.crt").exists():
+    subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes",
+                   "-keyout",str(certs/"sso.key"),"-out",str(certs/"sso.crt"),
+                   "-days","30","-subj","/CN=sso.lab.test",
+                   "-addext","subjectAltName=DNS:sso.lab.test"],check=True)
 print("Local configuration generated. Credentials are in .env (do not screenshot or commit).")
