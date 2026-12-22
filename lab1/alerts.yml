@@ -3,7 +3,7 @@ groups:
     rules:
       - alert: HighErrorRate
         expr: rate(http_errors_total[1m]) > 0.1
-        for: 30s
+        for: 15s
         labels:
           severity: critical
         annotations:
@@ -12,7 +12,7 @@ groups:
 
       - alert: RequestSpike
         expr: rate(http_requests_total[1m]) > 5
-        for: 30s
+        for: 15s
         labels:
           severity: warning
         annotations:
@@ -21,7 +21,7 @@ groups:
 
       - alert: HighLatency
         expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[1m])) > 1
-        for: 30s
+        for: 15s
         labels:
           severity: warning
         annotations:

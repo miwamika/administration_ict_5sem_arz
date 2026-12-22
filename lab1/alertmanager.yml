@@ -11,4 +11,4 @@ route:
 receivers:
   - name: 'dummy-webhook'
     webhook_configs:
-      - url: 'http://localhost:9999/webhook'
+      - url: 'http://webhook:9999/webhook'

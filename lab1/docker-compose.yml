@@ -61,3 +61,10 @@ services:
       - "16686:16686"
       - "4317:4317"
       - "4318:4318"
+  webhook:
+    image: python:3.11-slim
+    command: ["python", "-u", "/app/webhook.py"]
+    volumes:
+      - ./webhook.py:/app/webhook.py:ro
+    ports:
+      - "127.0.0.1:9999:9999"
