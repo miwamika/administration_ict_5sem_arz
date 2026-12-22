@@ -1,0 +1,114 @@
+name: ict-lab5
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.3
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_HOSTNAME: http://sso.lab.test:8080
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run prepare.py}
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./local/realm.json:/opt/keycloak/data/import/realm.json:ro
+      - keycloak-data:/opt/keycloak/data
+    networks:
+      platform:
+        aliases: [sso.lab.test]
+  gitlab:
+    image: gitlab/gitlab-ce:18.5.1-ce.0
+    hostname: gitlab.lab.test
+    shm_size: "256m"
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'https://gitlab.lab.test'
+        nginx['listen_port'] = 80
+        nginx['listen_https'] = false
+        nginx['redirect_http_to_https'] = false
+        letsencrypt['enable'] = false
+        gitlab_rails['initial_root_password'] = ENV['LAB_GITLAB_ROOT_PASSWORD']
+        gitlab_rails['omniauth_enabled'] = true
+        gitlab_rails['omniauth_allow_single_sign_on'] = ['openid_connect']
+        gitlab_rails['omniauth_block_auto_created_users'] = false
+        gitlab_rails['omniauth_providers'] = [
+          { name: 'openid_connect', label: 'Keycloak',
+            args: { name: 'openid_connect', scope: ['openid','profile','email'],
+              response_type: 'code', issuer: 'http://sso.lab.test:8080/realms/team',
+              discovery: true, client_auth_method: 'basic', uid_field: 'sub',
+              send_scope_to_token_endpoint: false, pkce: true,
+              client_options: { identifier: 'gitlab', secret: ENV['LAB_GITLAB_OIDC_SECRET'],
+                redirect_uri: 'https://gitlab.lab.test/users/auth/openid_connect/callback' } } }
+        ]
+        registry_external_url 'https://gitlab.lab.test:5050'
+        registry_nginx['listen_port'] = 5051
+        registry_nginx['listen_https'] = false
+        puma['worker_processes'] = 2
+        sidekiq['concurrency'] = 10
+        prometheus_monitoring['enable'] = false
+      LAB_GITLAB_ROOT_PASSWORD: ${GITLAB_ROOT_PASSWORD:?run prepare.py}
+      LAB_GITLAB_OIDC_SECRET: ${GITLAB_OIDC_SECRET:?run prepare.py}
+    volumes:
+      - gitlab-config:/etc/gitlab
+      - gitlab-data:/var/opt/gitlab
+      - gitlab-logs:/var/log/gitlab
+    networks: [platform]
+  edge:
+    image: nginx:1.28-alpine
+    depends_on: [gitlab]
+    ports: ["127.0.0.1:80:80", "127.0.0.1:443:443", "127.0.0.1:5050:5050"]
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/proxy.inc:/etc/nginx/proxy.inc:ro
+      - ./local/certs:/etc/nginx/certs:ro
+    networks:
+      platform:
+        aliases: [gitlab.lab.test]
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SERVER_ROOT_URL: http://grafana.lab.test:3000
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?run prepare.py}
+      GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
+      GF_AUTH_GENERIC_OAUTH_NAME: Keycloak
+      GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP: "true"
+      GF_AUTH_GENERIC_OAUTH_CLIENT_ID: grafana
+      GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: ${GRAFANA_OIDC_SECRET:?run prepare.py}
+      GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email
+      GF_AUTH_GENERIC_OAUTH_AUTH_URL: http://sso.lab.test:8080/realms/team/protocol/openid-connect/auth
+      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: http://sso.lab.test:8080/realms/team/protocol/openid-connect/token
+      GF_AUTH_GENERIC_OAUTH_API_URL: http://sso.lab.test:8080/realms/team/protocol/openid-connect/userinfo
+      GF_AUTH_GENERIC_OAUTH_USE_PKCE: "true"
+      GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: "'Viewer'"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    networks: [platform]
+  nginx-exporter:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    command: ["--nginx.scrape-uri=http://edge:8081/stub_status"]
+    networks: [platform]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [platform]
+  static-runner:
+    image: gitlab/gitlab-runner:alpine-v18.5.0
+    profiles: [runners]
+    volumes:
+      - ./local/static-runner:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./local/certs/lab.crt:/etc/gitlab-runner/certs/gitlab.lab.test.crt:ro
+    networks: [platform]
+networks:
+  platform:
+    name: ict-lab5-platform
+volumes:
+  keycloak-data:
+  gitlab-config:
+  gitlab-data:
+  gitlab-logs:
+  grafana-data:
+  prometheus-data:
