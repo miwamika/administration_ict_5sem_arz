@@ -7,7 +7,7 @@
       "datasource": {"type": "prometheus", "uid": "prometheus"},
       "gridPos": {"h": 8, "w": 8, "x": 0, "y": 0},
       "id": 1,
-      "targets": [{"expr": "sum(kafka_consumergroup_lag{topic=\"orders\", group=\"picker-group\"})", "refId": "A"}],
+      "targets": [{"expr": "sum(kafka_consumergroup_lag{topic=\"orders\", consumergroup=\"picker-group\"})", "refId": "A"}],
       "title": "Consumer Group Lag (orders)",
       "type": "stat",
       "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"steps": [{"color": "green", "value": null}, {"color": "red", "value": 10}]}}}

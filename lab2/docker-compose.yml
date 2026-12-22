@@ -1,4 +1,4 @@
-﻿services:
+services:
   kafka:
     image: apache/kafka:3.7.0
     ports:
@@ -24,6 +24,7 @@
     entrypoint: [ '/bin/sh', '-c' ]
     command: |
       "
+      set -e
       echo 'Ожидание запуска Kafka...'
       sleep 15
       echo 'Создание топика orders...'
@@ -39,7 +40,8 @@
       - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - KAFKA_TOPIC=orders
     depends_on:
-      - init-kafka
+      init-kafka:
+        condition: service_completed_successfully
 
   picker-service-1:
     build: ./picker_service
@@ -51,7 +53,8 @@
       - KAFKA_GROUP_ID=picker-group
       - INSTANCE_NAME=Picker-1
     depends_on:
-      - init-kafka
+      init-kafka:
+        condition: service_completed_successfully
 
   picker-service-2:
     build: ./picker_service
@@ -63,7 +66,8 @@
       - KAFKA_GROUP_ID=picker-group
       - INSTANCE_NAME=Picker-2
     depends_on:
-      - init-kafka
+      init-kafka:
+        condition: service_completed_successfully
     profiles:
       - scale
 
@@ -79,13 +83,15 @@
       - kafka
 
   kafka-exporter:
+    restart: on-failure
     image: danielqsj/kafka-exporter:latest
     ports:
       - "9308:9308"
     command:
       - '--kafka.server=kafka:9092'
     depends_on:
-      - kafka
+      init-kafka:
+        condition: service_completed_successfully
 
   prometheus:
     image: prom/prometheus:latest
